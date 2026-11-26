@@ -1,0 +1,173 @@
+.works {
+  padding-block: 40px 64px;
+  background: #fafafa;
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.works__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.works__dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.works__title {
+  margin-top: 4px;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 4vw, 30px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.works__description {
+  max-width: 640px;
+  margin-top: 10px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.works__tools-label {
+  margin: 42px 0 8px;
+  color: var(--color-text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Kartu peralatan: 4 kolom → 2 kolom → 1 kolom */
+.works__tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tool-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.tool-card__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+}
+
+.tool-card__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tool-card__text strong {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tool-card__text span {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+/* Dokumentasi aset sprite */
+.sprite {
+  max-width: 420px; /* atur angka ini untuk memperbesar/memperkecil bingkai */
+  margin: 28px auto 0;
+  padding: 13px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.sprite__media {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-placeholder);
+}
+
+/* Tinggi mengikuti rasio asli gambar, jadi tidak terpotong */
+.sprite__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sprite__image.is-pixelated {
+  image-rendering: pixelated;
+}
+
+.sprite__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  aspect-ratio: 16 / 9;
+  padding: 12px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+}
+
+.sprite__placeholder svg {
+  color: var(--color-placeholder-shape);
+  font-size: 56px;
+}
+
+.sprite__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 11px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.sprite__figure {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@media (max-width: 820px) {
+  .works__tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .works__tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
