@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -8,8 +8,26 @@
       name="description"
       content="Portofolio M. Rayhan Ramadhan Afdhani — Fullstack Engineer & Game Artist, S1 Rekayasa Perangkat Lunak Telkom University."
     />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f6f1e8" />
     <title>M. Rayhan Ramadhan Afdhani — Portofolio</title>
+    <!-- Pasang tema sebelum halaman digambar agar tidak berkedip -->
+    <script>
+      (function () {
+        var theme = 'light'
+        try {
+          var saved = localStorage.getItem('theme')
+          theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+        } catch (error) {}
+        document.documentElement.dataset.theme = theme
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#15120e' : '#f6f1e8')
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

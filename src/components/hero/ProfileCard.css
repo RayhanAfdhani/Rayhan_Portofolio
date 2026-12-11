@@ -1,50 +1,65 @@
 .profile-card {
   position: relative;
   width: 100%;
-  max-width: 322px;
+  max-width: 340px;
+  /* Seluruh kartu mengambang pelan */
+  animation: card-float 6.5s ease-in-out infinite;
 }
 
-/* Aksen sudut merah: kanan atas & kiri bawah */
+@keyframes card-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* Aksen sudut: kanan atas & kiri bawah */
 .profile-card::before,
 .profile-card::after {
   content: '';
   position: absolute;
-  width: 40px;
-  height: 40px;
-  border: 0 solid var(--color-primary);
+  width: 56px;
+  height: 56px;
+  border: 0 solid var(--color-accent);
   pointer-events: none;
 }
 
 .profile-card::before {
-  top: -6px;
-  right: -6px;
-  border-top-width: 1.5px;
-  border-right-width: 1.5px;
-  border-top-right-radius: var(--radius-sm);
+  top: -12px;
+  right: -12px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+  border-top-right-radius: 14px;
 }
 
 .profile-card::after {
-  bottom: -6px;
-  left: -6px;
-  border-bottom-width: 1.5px;
-  border-left-width: 1.5px;
-  border-bottom-left-radius: var(--radius-sm);
+  bottom: -12px;
+  left: -12px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+  border-bottom-left-radius: 14px;
 }
 
 .profile-card__frame {
-  padding: 13px 13px 12px;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border-soft);
+  padding: 14px 14px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.25s ease-out;
+  will-change: transform;
 }
 
 .profile-card__media {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: var(--radius-md);
-  background: var(--color-placeholder);
+  border-radius: 14px;
+  background: var(--color-surface-2);
 }
 
 .profile-card__media img,
@@ -56,76 +71,101 @@
 
 .profile-card__media img {
   object-fit: cover;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.profile-card:hover .profile-card__media img {
+  transform: scale(1.04);
 }
 
 .profile-card__placeholder {
-  fill: var(--color-placeholder-shape);
-}
-
-.profile-card__badge {
-  position: absolute;
-  top: 7px;
-  right: 7px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--color-dark);
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.profile-card__badge-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--color-primary);
-}
-
-.profile-card__meta {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  margin-top: 12px;
-  padding-top: 7px;
-  border-top: 1px solid var(--color-border-soft);
-  font-family: var(--font-mono);
-  font-size: 10px;
-}
-
-.profile-card__figure {
-  color: var(--color-primary);
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.profile-card__coords {
-  color: var(--color-text-muted);
+  fill: var(--color-placeholder);
 }
 
 .profile-card__caption {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 9px;
-  padding: 8px;
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
+  margin-top: 12px;
+  padding: 11px 8px;
+  border-radius: 10px;
+  background: var(--color-bg);
   text-align: center;
 }
 
 .profile-card__caption strong {
-  font-size: 11px;
+  font-family: var(--font-heading);
+  font-size: 15px;
   font-weight: 600;
 }
 
 .profile-card__caption span {
-  color: var(--color-text-muted);
+  margin-top: 2px;
+  color: var(--color-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 10.5px;
+}
+
+/* Lencana teks berputar */
+.spin-badge {
+  position: absolute;
+  top: 54px;
+  left: -50px;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.spin-badge__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin 22s linear infinite;
+}
+
+.spin-badge__ring text {
+  fill: var(--color-ink-2);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.spin-badge__core {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--color-accent);
+  animation: core-turn 6s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes core-turn {
+  0%,
+  100% {
+    transform: rotate(45deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(135deg) scale(1.2);
+  }
+}
+
+@media (max-width: 860px) {
+  .spin-badge {
+    left: -14px;
+    top: 40px;
+    width: 92px;
+    height: 92px;
+  }
 }

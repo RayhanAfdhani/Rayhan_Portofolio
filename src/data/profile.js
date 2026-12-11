@@ -31,9 +31,6 @@ export const profile = {
   // File ada di folder public/. photoPosition mengatur bagian foto yang tampil.
   photo: '/foto-profil.jpg',
   photoPosition: 'center 62%',
-  photoBadge: 'Telkom Univ • 2026',
-  figureLabel: 'Fig. 01 // Arsip Resmi',
-  coordinates: "06°58'S 107°37'E",
 
   cvUrl: '/CV-M-Rayhan-Ramadhan-Afdhani.pdf',
 }

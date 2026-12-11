@@ -1,0 +1,193 @@
+/* Section gelap hangat: jeda visual di tengah halaman */
+.education {
+  position: relative;
+  background-color: var(--color-dark);
+  background-image: radial-gradient(
+      50% 60% at 0% 0%,
+      rgb(181 64 47 / 0.16),
+      transparent 70%
+    ),
+    radial-gradient(rgb(243 236 224 / 0.07) 1px, transparent 1px);
+  background-size: auto, 26px 26px;
+  color: var(--color-on-dark);
+}
+
+.education__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 72px);
+  margin-top: 52px;
+}
+
+/* Linimasa pendidikan */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-left: 34px;
+}
+
+/* Garis tumbuh dari atas ke bawah saat terlihat */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 8px;
+  width: 2px;
+  background: linear-gradient(#e08b78, var(--color-dark-line));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.4s var(--ease-out) 0.2s;
+}
+
+.timeline.is-visible::before {
+  transform: scaleY(1);
+}
+
+.timeline__item {
+  position: relative;
+  padding: 22px 24px;
+  background: rgb(243 236 224 / 0.04);
+  border: 1px solid var(--color-dark-line);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition), transform var(--transition),
+    background var(--transition);
+}
+
+.timeline__item:hover {
+  border-color: #e08b78;
+  background: rgb(243 236 224 / 0.07);
+  transform: translateX(6px);
+}
+
+/* Penanda berbentuk belah ketupat kecil */
+.timeline__node {
+  position: absolute;
+  top: 28px;
+  left: -34px;
+  width: 17px;
+  height: 17px;
+  background: var(--color-dark);
+  border: 2px solid #6b6154;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  transition: border-color var(--transition);
+}
+
+.timeline__item.is-current .timeline__node {
+  background: #e08b78;
+  border-color: #e08b78;
+  box-shadow: 0 0 0 5px rgb(224 139 120 / 0.2);
+}
+
+.timeline__period {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e08b78;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.timeline__badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e08b78;
+  color: var(--color-dark);
+  font-size: 9.5px;
+}
+
+.timeline__school {
+  margin-top: 8px;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.timeline__program {
+  margin-top: 4px;
+  color: #d8cfc0;
+  font-size: 14.5px;
+}
+
+.timeline__place {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--color-on-dark-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+/* Keahlian */
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.skills__title {
+  margin-bottom: 14px;
+  color: var(--color-on-dark-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.skills__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 18px;
+  border: 1px solid var(--color-dark-line);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity 0.8s var(--ease-out), transform var(--transition),
+    border-color var(--transition), background var(--transition);
+}
+
+.skill svg {
+  font-size: 19px;
+}
+
+/* Hard skill: latar bata lembut. Soft skill: hanya garis */
+.skills__list--hard .skill {
+  background: rgb(181 64 47 / 0.16);
+  border-color: rgb(224 139 120 / 0.3);
+}
+
+.skills__list--hard .skill svg {
+  color: #e8a090;
+}
+
+.skills__list--soft .skill svg {
+  color: var(--color-on-dark-muted);
+}
+
+.skill.is-visible:hover {
+  transform: translateY(-4px);
+  border-color: #e08b78;
+}
+
+@media (max-width: 860px) {
+  .education__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

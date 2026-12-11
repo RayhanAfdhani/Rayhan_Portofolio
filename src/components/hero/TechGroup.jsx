@@ -7,8 +7,8 @@ function TechGroup({ title, dot, items }) {
       </h2>
       <ul className="chip-list">
         {items.map(({ name, icon: Icon, color }) => (
-          <li key={name} className="chip">
-            <Icon color={color} aria-hidden="true" />
+          <li key={name} className="chip" style={{ '--brand': color }}>
+            <Icon aria-hidden="true" />
             {name}
           </li>
         ))}
