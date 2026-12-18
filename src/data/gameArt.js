@@ -43,7 +43,6 @@ export const spriteDoc = {
   // File ada di folder public/. Isi null untuk menampilkan placeholder.
   image: '/poster-glitch-existence.jpg',
   alt: 'Poster game Glitch//Existence, 2D pixel horror platformer karya Kelompok Maackia',
-  figureLabel: 'Fig. 02 // Poster Game',
   caption: 'Glitch//Existence — Game Artist',
   // Ubah ke true hanya untuk file pixel art asli berukuran kecil.
   pixelated: false,

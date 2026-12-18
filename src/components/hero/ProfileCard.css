@@ -86,86 +86,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 12px;
-  padding: 11px 8px;
-  border-radius: 10px;
+  margin-top: 14px;
+  padding: 18px 12px;
+  border-radius: 14px;
   background: var(--color-bg);
   text-align: center;
 }
 
 .profile-card__caption strong {
   font-family: var(--font-heading);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
-}
-
-.profile-card__caption span {
-  margin-top: 2px;
-  color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-}
-
-/* Lencana teks berputar */
-.spin-badge {
-  position: absolute;
-  top: 54px;
-  left: -50px;
-  display: grid;
-  place-items: center;
-  width: 108px;
-  height: 108px;
-  border: 1px solid var(--color-line);
-  border-radius: 50%;
-  background: var(--color-surface);
-  box-shadow: var(--shadow-md);
-}
-
-.spin-badge__ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  animation: spin 22s linear infinite;
-}
-
-.spin-badge__ring text {
-  fill: var(--color-ink-2);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 600;
-}
-
-.spin-badge__core {
-  width: 18px;
-  height: 18px;
-  border-radius: 4px;
-  background: var(--color-accent);
-  animation: core-turn 6s ease-in-out infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes core-turn {
-  0%,
-  100% {
-    transform: rotate(45deg) scale(1);
-  }
-
-  50% {
-    transform: rotate(135deg) scale(1.2);
-  }
-}
-
-@media (max-width: 860px) {
-  .spin-badge {
-    left: -14px;
-    top: 40px;
-    width: 92px;
-    height: 92px;
-  }
 }

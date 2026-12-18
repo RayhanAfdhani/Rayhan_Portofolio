@@ -138,19 +138,12 @@
 .sprite__caption {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: center;
   gap: 4px 16px;
   margin-top: 14px;
   color: var(--color-muted);
   font-family: var(--font-mono);
   font-size: 10.5px;
-}
-
-.sprite__figure {
-  color: var(--color-accent);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 @media (max-width: 900px) {
@@ -163,4 +156,20 @@
   .works__tools {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Latar: cahaya hangat dan pola titik halus agar tidak polos */
+.works {
+  background-image: radial-gradient(
+      45% 50% at 100% 0%,
+      color-mix(in srgb, var(--color-brand) 10%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      40% 45% at 0% 100%,
+      color-mix(in srgb, var(--color-sage) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(var(--color-line) 1px, transparent 1px);
+  background-size: auto, auto, 26px 26px;
 }

@@ -17,25 +17,6 @@ function PhotoPlaceholder() {
   )
 }
 
-// Lencana bulat dengan teks yang berputar pelan
-function SpinBadge() {
-  return (
-    <div className="spin-badge" aria-hidden="true">
-      <svg className="spin-badge__ring" viewBox="0 0 120 120">
-        <defs>
-          <path id="spin-circle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" />
-        </defs>
-        <text>
-          <textPath href="#spin-circle" textLength="278" lengthAdjust="spacing">
-            GAME ARTIST • FULLSTACK • PIXEL ART •{' '}
-          </textPath>
-        </text>
-      </svg>
-      <span className="spin-badge__core" />
-    </div>
-  )
-}
-
 function ProfileCard() {
   const frameRef = useRef(null)
 
@@ -76,10 +57,8 @@ function ProfileCard() {
 
         <figcaption className="profile-card__caption">
           <strong>{profile.name}</strong>
-          <span>{profile.role}</span>
         </figcaption>
       </figure>
-      <SpinBadge />
     </div>
   )
 }

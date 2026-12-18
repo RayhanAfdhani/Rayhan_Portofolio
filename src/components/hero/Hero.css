@@ -70,55 +70,8 @@
   justify-content: center;
 }
 
-/* Badge status */
-.hero__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 6px 14px;
-  border: 1px solid var(--color-line);
-  border-radius: 999px;
-  background: var(--color-surface);
-  color: var(--color-ink-2);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.hero__badge-dot {
-  position: relative;
-  flex-shrink: 0;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-sage);
-}
-
-.hero__badge-dot::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--color-sage);
-  animation: pulse-ring 2.4s ease-out infinite;
-}
-
-@keyframes pulse-ring {
-  from {
-    opacity: 0.6;
-    transform: scale(1);
-  }
-
-  to {
-    opacity: 0;
-    transform: scale(3.2);
-  }
-}
-
 /* Judul */
 .hero__title {
-  margin-top: 22px;
   font-family: var(--font-heading);
   font-size: clamp(44px, 7.4vw, 78px);
   font-weight: 600;
@@ -183,15 +136,7 @@
   line-height: 1.75;
 }
 
-/* Teknologi */
-.hero__tech {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 30px;
-}
-
-.tech__title,
+/* Judul kecil, chip, dan daftar media sosial */
 .social__title {
   display: flex;
   align-items: center;
@@ -203,20 +148,6 @@
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.tech__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 2px;
-}
-
-.tech__dot--primary {
-  background: var(--color-accent);
-}
-
-.tech__dot--dark {
-  background: var(--color-ink);
 }
 
 .chip-list {
@@ -246,17 +177,6 @@
   color: var(--color-muted);
   font-size: 14px;
   transition: color var(--transition);
-}
-
-/* Ikon berwarna asli merek hanya muncul saat disorot */
-.tech .chip:hover {
-  transform: translateY(-3px);
-  border-color: var(--brand);
-  box-shadow: var(--shadow-md);
-}
-
-.tech .chip:hover svg {
-  color: var(--brand);
 }
 
 /* Tombol aksi */

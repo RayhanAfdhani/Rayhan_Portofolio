@@ -13,7 +13,7 @@ import {
 export const educationSection = {
   number: '04',
   label: 'Pendidikan & Keahlian',
-  title: 'Dari Bangku SMK ke Dunia Game.',
+  title: 'Dari Bangku SMK ke Dunia Digital.',
   description:
     'Perjalanan belajar saya di bidang Rekayasa Perangkat Lunak, dari SMK hingga perguruan tinggi, beserta keahlian yang saya bawa.',
 }
@@ -38,9 +38,9 @@ export const educationTimeline = [
 export const hardSkills = [
   { name: 'Game Design', icon: TbDeviceGamepad2 },
   { name: 'Game Programming', icon: TbCode },
-  { name: 'Visual Art', icon: TbPalette },
   { name: 'Video Editing', icon: TbMovie },
   { name: 'Content Creation', icon: TbSparkles },
+  { name: 'Visual Art', icon: TbPalette },
 ]
 
 export const softSkills = [

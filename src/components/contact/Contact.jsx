@@ -34,7 +34,7 @@ function Contact() {
           {contact.label}
         </p>
         <h2 id="kontak-judul" className="contact__title">
-          Ayo bikin <em>sesuatu</em> bareng.
+          {contact.titleLead} <em>{contact.titleAccent}</em> {contact.titleTail}
         </h2>
         <p className="contact__description">{contact.description}</p>
 

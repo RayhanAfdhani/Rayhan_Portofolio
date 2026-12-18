@@ -4,7 +4,6 @@ import Education from './components/education/Education'
 import Experience from './components/experience/Experience'
 import GameWorks from './components/game/GameWorks'
 import Hero from './components/hero/Hero'
-import Footer from './components/layout/Footer'
 import Navbar from './components/layout/Navbar'
 
 function App() {
@@ -19,7 +18,6 @@ function App() {
         <Education />
         <Contact />
       </main>
-      <Footer />
     </>
   )
 }

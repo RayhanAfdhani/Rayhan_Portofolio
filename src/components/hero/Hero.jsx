@@ -1,8 +1,7 @@
 import { FaArrowRight, FaGraduationCap, FaRegFileLines } from 'react-icons/fa6'
-import { profile, socialLinks, techGroups } from '../../data/profile'
+import { profile, socialLinks } from '../../data/profile'
 import ProfileCard from './ProfileCard'
 import SocialLinks from './SocialLinks'
-import TechGroup from './TechGroup'
 import './Hero.css'
 
 // Balok pixel dekoratif yang melayang pelan di latar
@@ -51,11 +50,6 @@ function Hero() {
 
       <div className="container hero__inner">
         <div className="hero__content">
-          <p className="hero__badge anim-rise" style={{ '--d': '0.05s' }}>
-            <span className="hero__badge-dot" aria-hidden="true" />
-            {profile.badge}
-          </p>
-
           <h1 className="hero__title">
             {profile.titleLines.map((line, index) => (
               <span
@@ -82,12 +76,6 @@ function Hero() {
           <p className="hero__summary anim-rise" style={{ '--d': '0.6s' }}>
             {profile.summary}
           </p>
-
-          <div className="hero__tech anim-rise" style={{ '--d': '0.7s' }}>
-            {techGroups.map((group) => (
-              <TechGroup key={group.title} {...group} />
-            ))}
-          </div>
 
           <div className="hero__actions anim-rise" style={{ '--d': '0.8s' }}>
             <a className="btn btn-primary" href="#karya">

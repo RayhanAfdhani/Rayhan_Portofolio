@@ -11,9 +11,12 @@ export const whatsappUrl = `https://wa.me/${whatsapp.number}?text=${encodeURICom
 export const contact = {
   number: '05',
   label: 'Kontak',
-  title: 'Ayo bikin sesuatu bareng.',
+  // Kata beraksen (miring) ditaruh di tengah: titleLead + titleAccent + titleTail
+  titleLead: 'Mari',
+  titleAccent: 'terhubung',
+  titleTail: 'dan berkolaborasi.',
   description:
-    'Punya proyek game, butuh aset pixel art, atau ingin berkolaborasi? Kirim pesan, saya senang berdiskusi.',
+    'Terbuka untuk kolaborasi, program ambassador, kerja sama komunikasi dan media, maupun proyek kreatif.',
   email: 'rayhanafdhani2002@gmail.com',
   location: 'Bandung, Jawa Barat',
 }

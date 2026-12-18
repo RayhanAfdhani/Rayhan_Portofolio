@@ -2,7 +2,7 @@ import { TbPhoto } from 'react-icons/tb'
 import { spriteDoc } from '../../data/gameArt'
 
 function SpriteShowcase() {
-  const { image, alt, figureLabel, caption, pixelated } = spriteDoc
+  const { image, alt, caption, pixelated } = spriteDoc
 
   return (
     <figure className="sprite">
@@ -22,7 +22,6 @@ function SpriteShowcase() {
         )}
       </div>
       <figcaption className="sprite__caption">
-        <span className="sprite__figure">{figureLabel}</span>
         <span>{caption}</span>
       </figcaption>
     </figure>
